@@ -1,0 +1,13 @@
+# Source documents and presentations (kept local, not published)
+*.docx
+*.doc
+*.pdf
+*.ppt
+*.pptx
+~$*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

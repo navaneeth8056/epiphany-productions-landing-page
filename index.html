@@ -94,7 +94,15 @@ header .pres:hover .arrow{background:var(--yellow)}
 
 /* featured */
 #featured{padding-top:clamp(56px,7vw,110px)}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
+.fnav{display:flex;gap:10px}
+.fnav button{display:grid;place-items:center;width:52px;height:52px;border:1.5px solid var(--ink);border-radius:50%;font-size:22px;transition:background .25s,color .25s}
+.fnav button:hover{background:var(--yellow)}
+.fnav .prev .arrow{transform:rotate(180deg)}
+.fnav .arrow{border:0}
+.feat{--fg:clamp(12px,1.6vw,24px);display:flex;gap:var(--fg);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.feat::-webkit-scrollbar{display:none}
+.feat .card{flex:0 0 calc((100% - var(--fg)*3)/3.4);scroll-snap-align:start}
 .feat .th{aspect-ratio:4/5}
 
 /* card: tilts in 3D towards the pointer */
@@ -141,14 +149,6 @@ header .pres:hover .arrow{background:var(--yellow)}
 .track img{max-height:54px;max-width:140px;width:auto;object-fit:contain;filter:grayscale(1)}
 .track img[src$="lodha.svg"]{width:112px}
 
-/* services: rows flip in, yellow fills on hover */
-.svc{border-top:1.5px solid var(--ink);list-style:none;margin-top:clamp(28px,3.4vw,50px)}
-.svc li{display:grid;grid-template-columns:60px 1fr 50px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
-.svc li::before{content:"";position:absolute;inset:0;background:var(--yellow);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.svc li>*{transition:transform .35s var(--ease),color .3s}
-.svc li:hover>*{transform:translateX(16px)}.svc li:hover::before{transform:none}
-.svc h3{font-size:clamp(28px,5vw,84px);letter-spacing:-.02em;line-height:.95}
-.svc .arrow{font-size:34px;justify-self:end}.svc li:hover .arrow{transform:rotate(-45deg)}
 
 /* about */
 .about{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(34px,5vw,80px);align-items:center}
@@ -168,7 +168,7 @@ header .pres:hover .arrow{background:var(--yellow)}
 .vision p.huge{font-size:clamp(42px,7.6vw,128px);margin-top:22px;text-wrap:balance}
 
 /* people */
-.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3.4vw,50px)}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3.4vw,50px)}
 .person{display:block;text-align:left;min-width:0;align-self:start}
 .ph{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--yellow);font-size:clamp(70px,9vw,150px);font-stretch:70%;font-weight:800;letter-spacing:-.04em}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1);transform:scale(1.025);transition:filter .5s,transform .8s var(--ease)}
@@ -247,20 +247,20 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
 
 /* scroll reveals (only when .fx is set: JS on and no reduced-motion preference) */
 .fx .rv{opacity:0;transform:perspective(1200px) rotateX(-22deg) translateY(50px);transform-origin:50% 0;transition:opacity 1s,transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-.fx .svc li.rv{transform:perspective(1000px) rotateX(-70deg)}
 .fx .vision.rv{transform:perspective(1400px) rotateX(50deg);transform-origin:50% 100%}
-.fx .rv.in,.fx .svc li.rv.in,.fx .vision.rv.in{opacity:1;transform:none}
+.fx .rv.in,.fx .vision.rv.in{opacity:1;transform:none}
 .fx h2 .mk{background-size:0 80%;transition:background-size .9s .45s var(--ease)}
 .fx h2.in .mk{background-size:100% 80%}
 
 @media (max-width:1100px){
   header{grid-template-columns:1fr auto}header nav{display:none}.menu-btn{display:block}
+  .people{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .about,.start{grid-template-columns:minmax(0,1fr)}
   .people,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat .card{flex-basis:calc((100% - var(--fg)*2)/2.3)}
   .grid.clip .card:nth-child(n+9){display:none}
-  .svc li{grid-template-columns:40px 1fr 40px;gap:10px;padding:22px 0}.svc .arrow{font-size:26px}
 }
 @media (max-width:640px){
   body{font-size:16.5px}
@@ -268,9 +268,8 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
   .wordclip{font-size:21vw}
   .hero-foot{flex-direction:column;align-items:stretch}.hero-foot h1{font-size:38px}.ctas{justify-content:space-between}
   .x3d{text-shadow:1px 1px 0 #ffc800,2px 2px 0 #e6b200,3px 3px 0 #cc9e00,4px 4px 0 #b38900,6px 10px 16px rgba(0,0,0,.2)}
-  .feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
-  .feat::-webkit-scrollbar{display:none}
-  .feat .card{flex:0 0 64%;scroll-snap-align:start}
+  .feat .card{flex-basis:64%}
+  .fnav button{width:44px;height:44px;font-size:18px}
   .grid{gap:24px 12px}.card b{font-size:18.5px;margin-top:10px}.card small{font-size:11.5px}
   .watch{display:none}
   .track li{height:72px;font-size:18px;padding:0 18px 0 10px;gap:12px;margin-right:10px}.track i{height:50px;min-width:50px}.track img{max-height:44px;max-width:112px}
@@ -289,13 +288,13 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
 
 <header id="hdr">
   <a href="#home" aria-label="Epiphany Productions, home"><img class="k" src="assets/img/logo-black.png" alt="Epiphany Productions" width="102" height="30"><img class="w" src="assets/img/logo-white.png" alt="Epiphany Productions" width="102" height="30"></a>
-  <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#people">People</a><a href="#contact">Contact</a></nav>
+  <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#people">People</a><a href="#contact">Contact</a></nav>
   <div class="right mono"><a class="pres" href="#start">Start a project<i class="arrow"></i></a><button class="menu-btn mono" id="openMenu" aria-label="Open menu">[ Menu ]</button></div>
 </header>
 
 <dialog class="overlay" id="menu" aria-label="Menu">
   <div class="top"><img src="assets/img/logo-black.png" alt=""><button class="mono" data-close aria-label="Close menu">[ Close ]</button></div>
-  <ul><li><a class="huge" href="#work">Work</a></li><li><a class="huge" href="#services">Services</a></li><li><a class="huge" href="#about">About</a></li><li><a class="huge" href="#people">People</a></li><li><a class="huge" href="#start">Start a project</a></li><li><a class="huge" href="#contact">Contact</a></li></ul>
+  <ul><li><a class="huge" href="#work">Work</a></li><li><a class="huge" href="#about">About</a></li><li><a class="huge" href="#people">People</a></li><li><a class="huge" href="#start">Start a project</a></li><li><a class="huge" href="#contact">Contact</a></li></ul>
   <a class="mono" href="mailto:epiphanyproductionsindia@gmail.com">epiphanyproductionsindia@gmail.com</a>
 </dialog>
 
@@ -315,7 +314,8 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
 
 <!-- FEATURED PORTFOLIO -->
 <section id="featured" aria-label="Featured work">
-  <div class="feat" id="feat"></div>
+  <div class="fhead"><p class="mono">Featured · one from every format</p><div class="fnav"><button class="prev" id="fPrev" aria-label="Previous featured project"><i class="arrow"></i></button><button id="fNext" aria-label="Next featured project"><i class="arrow"></i></button></div></div>
+  <div class="feat" id="feat" tabindex="0" aria-label="Featured projects, scroll sideways"></div>
 </section>
 
 <!-- SELECTED PROJECTS -->
@@ -330,17 +330,6 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
 <section class="logos" aria-label="Clients and platforms">
   <div class="lane"><p class="mono">Clients</p><div class="mq"><div class="track" id="clients"></div></div></div>
   <div class="lane rev"><p class="mono">Platforms</p><div class="mq"><div class="track" id="platforms"></div></div></div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <h2>From concept <span class="mk">to screen.</span></h2>
-  <ul class="svc">
-    <li><span class="mono">[01]</span><h3 class="huge">Films &amp; Entertainment</h3><i class="arrow"></i></li>
-    <li><span class="mono">[02]</span><h3 class="huge">Brand Films &amp; Advertising</h3><i class="arrow"></i></li>
-    <li><span class="mono">[03]</span><h3 class="huge">Creative Development</h3><i class="arrow"></i></li>
-    <li><span class="mono">[04]</span><h3 class="huge">Production Services</h3><i class="arrow"></i></li>
-  </ul>
 </section>
 
 <!-- ABOUT -->
@@ -437,17 +426,17 @@ const yt=id=>({yt:id,url:'https://www.youtube.com/watch?v='+id});
 const ig=u=>({ig:u.match(/\/(?:reel|reels|tv|p)\/([^/?]+)/)[1],url:u});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-// Listed in display order, grouped by category. c: filter (movie / tv / web / ad / podcast / corp / event). feat: shown in the featured row. pos: which part of an image to show. logo: show a client logo when there is no still. fit: artwork with text near the edges, so it never zooms.
+// Listed in display order, grouped by category. c: filter (movie / tv / web / ad / podcast / corp / event). feat: shown in the featured slider (one per category). pos: which part of an image to show. logo: show a client logo when there is no still. fit: artwork with text near the edges, so it never zooms.
 const WORK=[
  {t:'Subhedar',k:'Feature Film',c:'movie',feat:1,img:'covers/subhedar.jpg',url:'https://www.primevideo.com/detail/0N2RY9K340BHXT893671T168DG'},
- {t:'Sher Shivraj',k:'Feature Film',c:'movie',feat:1,img:'covers/shershivraj.jpg',url:'https://www.primevideo.com/detail/0QDXV2B9LLII07KHX8TX6P8NR1'},
+ {t:'Sher Shivraj',k:'Feature Film',c:'movie',img:'covers/shershivraj.jpg',url:'https://www.primevideo.com/detail/0QDXV2B9LLII07KHX8TX6P8NR1'},
  {t:'Saapla',k:'Short Film',c:'movie',img:'covers/saapla.jpg',url:'https://www.primevideo.com/-/hi/detail/0IO75H5OUW8UPN4V5208Y2DORJ'},
- {t:'Dnyaneshwar Mauli',k:'Television Serial',c:'tv',img:'covers/dnyaneshwar.jpg',...yt('nfgz7IXxE1M')},
+ {t:'Dnyaneshwar Mauli',k:'Television Serial',c:'tv',feat:1,pos:'42% 50%',img:'covers/dnyaneshwar.jpg',...yt('nfgz7IXxE1M')},
  {t:'Ashirwad Tujha Ekvira Aai',k:'Television Serial',c:'tv',img:'covers/ekvira.jpg',...yt('1vdMpbRJBQc')},
  {t:'Chotya Bayo Chi Mothi Swapna',k:'Television Serial',c:'tv',img:'chotya-bayo.jpg',pos:'50% 55%',...yt('579OBa-5w3Q')},
  {t:'Chandra Aahe Sakshila',k:'Television Serial',c:'tv',img:'chandra-aahe-sakshila.jpg',pos:'45% 50%',...yt('nTAzzDjalE0')},
  {t:'Missing Priya',k:'Web Series',c:'web',feat:1,img:'missing-priya.jpg',pos:'50% 32%',...yt('2sbdoKxpVAM')},
- {t:'Gujarat Tourism',k:'Ad Film',c:'ad',img:'covers/gujarat.jpg',...yt('kYbmYXIg3Lg')},
+ {t:'Gujarat Tourism',k:'Ad Film',c:'ad',feat:1,pos:'56% 50%',img:'covers/gujarat.jpg',...yt('kYbmYXIg3Lg')},
  {t:'Akash Nitin Ashtekar Jewellers',k:'Ad Film',c:'ad',img:'covers/ashtekar.jpg',...ig('https://www.instagram.com/reel/DIjCzoSoJWI/')},
  {t:'Sayaji Reality',k:'Digital Content',c:'ad',img:'covers/sayaji.jpg',...ig('https://www.instagram.com/reel/Dgcj27SteJf/')},
  {t:'Pitambari',k:'Ad Film',c:'ad',img:'covers/pitambari.jpg',...ig('https://www.instagram.com/reel/Dfbk2BtpBuL/')},
@@ -462,27 +451,45 @@ const WORK=[
  {t:'Sivananda Thailand',k:'Brand Film',c:'ad',img:'covers/sivananda.jpg',fit:1,...ig('https://www.instagram.com/reel/DOTXGtkkjwZ/')},
  {t:'Turtlemint Insurance',k:'Digital Content',c:'ad',img:'covers/turtlemint.jpg',fit:1,...ig('https://www.instagram.com/reels/DL1tmo4h9_R/')},
  {t:'Lodha Group',k:'Digital Content',c:'ad',logo:'lodha.svg',...ig('https://www.instagram.com/reel/CkNXsmmptIE/')},
- {t:'Veena World',k:'Podcast',c:'podcast',img:'covers/veena.jpg',fit:1,...yt('YqRdAhkkUNE')},
+ {t:'Veena World',k:'Podcast',c:'podcast',feat:1,img:'covers/veena.jpg',fit:1,...yt('YqRdAhkkUNE')},
  {t:'Anuroop Vivah Sanstha',k:'Podcast',c:'podcast',img:'covers/anuroop.jpg',fit:1,...yt('4nmvPW7zIRM')},
  {t:'Workplace Video',k:'Corporate Video',c:'corp',img:'covers/workplace.jpg',...yt('Opx-8ad9mz4')},
- {t:'CSR',k:'Corporate Video',c:'corp',img:'covers/csr.jpg',...yt('pMKTokIXewg')},
+ {t:'CSR',k:'Corporate Video',c:'corp',feat:1,pos:'50% 50%',img:'covers/csr.jpg',...yt('pMKTokIXewg')},
  {t:'DEI',k:'Corporate Video',c:'corp',img:'covers/dei.jpg',...yt('C_hxmgGUFVo')},
  {t:'Research',k:'Corporate Video',c:'corp',img:'covers/research.jpg',fit:1,...yt('GgsQjFfCihw')},
  {t:'MD / CEO Video',k:'Corporate Video',c:'corp',img:'covers/ceo.jpg',url:'https://www.linkedin.com/posts/morningstar-india-leaders-aditya-agarwal-ugcPost-7076771461985693696-yk-7/'},
  {t:'Employee Videos',k:'Corporate Video',c:'corp',img:'covers/employee.jpg',url:'https://www.linkedin.com/posts/neetupillai135mov-ugcPost-7071375003040026624-52w9/'},
- {t:'Edelweiss',k:'Event Video',c:'event',img:'covers/edelweiss.jpg',...yt('TUrV5J1FuLg')},
+ {t:'Edelweiss',k:'Event Video',c:'event',feat:1,pos:'45% 50%',img:'covers/edelweiss.jpg',...yt('TUrV5J1FuLg')},
  {t:'Event Promotion',k:'Event Video',c:'event',img:'covers/event-promotion.jpg',...yt('02TBX4NMdF4')},
  {t:'Event Film',k:'Event Video',c:'event',img:'covers/event-film.jpg',fit:1,...yt('zHQzbnGlVGY')}
 ];
 const FILTERS=[['all','All Work'],['movie','Movies'],['tv','TV Serials'],['web','Web Series'],['ad','Brands & Ad Films'],['podcast','Podcasts'],['corp','Corporate / CSR / Employee Videos'],['event','Event Videos']];
 
 function card(w,feat){
-  const th=w.img?`<img${w.fit?' class="fit"':''} src="${IMG+w.img}" alt="" loading="lazy"${feat?'':` style="object-position:${w.pos||'50% 50%'}"`}>`
+  const th=w.img?`<img${w.fit&&!feat?' class="fit"':''} src="${IMG+w.img}" alt="" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`
     :`<span class="lg"><img src="${IMG}logos/${w.logo}" alt=""></span>`;
   const play=w.yt?` data-play="yt" data-id="${w.yt}"`:w.ig?` data-play="ig" data-id="${w.ig}"`:'';
   return `<a class="card" href="${esc(w.url)}" target="_blank" rel="noopener"${play} data-title="${esc(w.t)}"><span class="th" data-tilt>${th}<span class="glare"></span><span class="watch" aria-hidden="true">WATCH ▸</span></span><b>${esc(w.t)}</b><small>${esc(w.k)}</small></a>`;
 }
 $('feat').innerHTML=WORK.filter(w=>w.feat).map(w=>card(w,1)).join('');
+
+// Featured slider: arrows step one card and wrap at the ends; it advances by itself while on screen, pausing on hover or focus
+const fe=$('feat');
+function slide(d){
+  const c=fe.querySelector('.card'),stp=c.offsetWidth+parseFloat(getComputedStyle(fe).columnGap),max=fe.scrollWidth-fe.clientWidth;
+  const sb=reduced?'auto':'smooth';
+  if(d>0&&fe.scrollLeft>=max-4)fe.scrollTo({left:0,behavior:sb});
+  else if(d<0&&fe.scrollLeft<=4)fe.scrollTo({left:max,behavior:sb});
+  else fe.scrollBy({left:d*stp,behavior:sb});
+}
+$('fPrev').onclick=()=>slide(-1);$('fNext').onclick=()=>slide(1);
+if(!reduced){
+  let hold=0,seen=0;const fs=$('featured');
+  fs.addEventListener('pointerenter',()=>hold=1);fs.addEventListener('pointerleave',()=>hold=0);
+  fs.addEventListener('focusin',()=>hold=1);fs.addEventListener('focusout',()=>hold=0);
+  new IntersectionObserver(([e])=>seen=e.isIntersecting,{threshold:.5}).observe(fe);
+  setInterval(()=>{if(seen&&!hold&&!document.hidden&&!document.querySelector('dialog[open]'))slide(1)},4000);
+}
 
 // Filters + view all. Featured titles are skipped in "All Work" because they sit just above.
 const grid=$('grid'),more=$('more');let cur='all';
@@ -514,7 +521,8 @@ const PEOPLE=[
  {n:'Anand Kekan',r:'Founder Partner',img:'anand-kekan.jpg',b:'A visionary producer and co-founder of Mulakshar Productions, passionate about bringing untold stories to life across cinema, television, theatre and digital platforms.'},
  {n:'Nikita More',r:'Founder Partner',img:'nikita-more.jpg',b:'A marketing strategist turned producer with 19+ years of experience across media and financial services. She bridges creative vision with business strategy, brand positioning and meaningful audience engagement.'},
  {n:'Chinmay Mandlekar',r:'Creative Producer',img:'chinmay-mandlekar.jpg',b:'An accomplished actor, writer and co-founder of Mulakshar Productions, bringing artistic depth, creative excellence and a distinctive storytelling sensibility.'},
- {n:'Anagha Kakade',r:'Founder & Creative Director, EverTale Studios',img:'anagha-kakade.jpg',b:'A writer, director, actor and creative entrepreneur whose work spans theatre, cinema, digital storytelling and branded content. Passionate about the intersection of creativity, culture and entrepreneurship.'}
+ {n:'Anagha Kakade',r:'Founder & Creative Director, EverTale Studios',img:'anagha-kakade.jpg',b:'A writer, director, actor and creative entrepreneur whose work spans theatre, cinema, digital storytelling and branded content. Passionate about the intersection of creativity, culture and entrepreneurship.'},
+ {n:'Dnyanesh Zoting',r:'Writer, Director & Showrunner',img:'dnyanesh-zoting.jpg',b:'An acclaimed Mumbai-based writer, director and showrunner, and the first Marathi screenwriter to become a Sundance Lab alumnus. His diverse body of work includes the critically acclaimed Raakshas, Date with Saie (ZEE5), Collar Bomb (Disney+ Hotstar) and the award-winning Pet Puraan (Sony LIV). Known for his distinctive storytelling and versatility across genres, he is currently developing original content for Matchbox Shots, Jio Studios, Amazon and Sony LIV.'}
 ];
 const face=p=>p.img?`<img src="${IMG+p.img}" alt="Portrait of ${esc(p.n)}">`:`<span aria-hidden="true">${p.n.split(' ').map(x=>x[0]).join('')}</span>`;
 $('peopleGrid').innerHTML=PEOPLE.map((p,i)=>`<button class="person" data-i="${i}" aria-haspopup="dialog"><span class="ph" data-tilt>${face(p)}</span><b>${esc(p.n)}</b><span class="role">${esc(p.r)}</span><u>View profile</u></button>`).join('');
@@ -587,7 +595,7 @@ if(!reduced){
       (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/1400));n.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)})(t0)})}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
   const arm=(els,per=3)=>[...els].forEach((el,i)=>{el.style.setProperty('--i',i%per);el.classList.add('rv');io.observe(el)});
   arm(document.querySelectorAll('section h2'),1);arm(document.querySelectorAll('.lead,.copy>p,.stats,.start form,.collage,.vision,.mail,.info,.lane'),1);
-  arm(document.querySelectorAll('.feat .card'));arm(document.querySelectorAll('.svc li'),1);arm(document.querySelectorAll('.person'),4);arm(document.querySelectorAll('.coll>div'));
+  arm(document.querySelectorAll('.feat .card'));arm(document.querySelectorAll('.person'),4);arm(document.querySelectorAll('.coll>div'));
   const cards=()=>arm(grid.children);cards();
   new MutationObserver(cards).observe(grid,{childList:true});
   let tick;const par=()=>{tick=0;const y=scrollY;if(y<innerHeight*1.2)hv.style.transform=`translateY(${y*.25}px) scale(${1+y/innerHeight*.1})`};

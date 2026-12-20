@@ -36,10 +36,6 @@ h2{font-stretch:72%;font-weight:400;letter-spacing:-.025em;line-height:1.04;font
 .lead{margin-top:14px;color:var(--mute);font-size:clamp(17px,1.35vw,20px);max-width:52ch}
 .arrow{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border:1.5px solid currentColor;border-radius:50%;line-height:1;flex:none;transition:transform .3s,background .3s}
 .arrow::before{content:"";width:58%;height:58%;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat}
-.circ{display:inline-flex;align-items:center;gap:.4em;font-size:clamp(25px,2.6vw,38px);font-stretch:72%;letter-spacing:-.02em;line-height:1.1;text-align:left}
-.circ:hover .arrow{background:var(--yellow);transform:rotate(-45deg)}
-.circ .play::before{-webkit-mask:none;mask:none;clip-path:polygon(24% 8%,96% 50%,24% 92%);width:46%;height:46%}
-.circ:hover .play{transform:scale(1.12)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--ink);color:var(--white);font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;transition:background .25s,color .25s}
 .btn:hover{background:var(--yellow);color:var(--ink)}
 
@@ -84,7 +80,6 @@ header .pres:hover .arrow{background:var(--yellow)}
 .hero-foot{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;padding:0 var(--pad)}
 .hero-foot h1{text-wrap:balance;font-stretch:72%;font-weight:400;font-size:clamp(30px,3.6vw,60px);letter-spacing:-.03em;line-height:1}
 .hero-foot .mk{color:var(--ink)}
-.hero .circ:hover .arrow{color:var(--ink);border-color:var(--yellow)}
 .ctas{display:flex;align-items:center;gap:22px}
 
 .ticker{margin-top:clamp(36px,4vw,60px);background:var(--ink);color:var(--white);overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.2deg) scale(1.02)}
@@ -176,7 +171,7 @@ header .pres:hover .arrow{background:var(--yellow)}
 .people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3.4vw,50px)}
 .person{display:block;text-align:left;min-width:0;align-self:start}
 .ph{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--yellow);font-size:clamp(70px,9vw,150px);font-stretch:70%;font-weight:800;letter-spacing:-.04em}
-.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(1.025);transition:filter .5s,transform .8s var(--ease)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1);transform:scale(1.025);transition:filter .5s,transform .8s var(--ease)}
 .person:hover .ph img{filter:none;transform:scale(1.07)}
 .person b{display:block;margin:16px 0 8px;font-size:clamp(26px,2.5vw,40px);font-stretch:72%;font-weight:400;letter-spacing:-.025em;line-height:1}
 .role{font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:uppercase;line-height:1.75;background:var(--yellow);padding:2px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -312,7 +307,6 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
   <div class="hero-foot">
     <h1>Every story deserves to be <span class="mk">felt.</span></h1>
     <div class="ctas">
-      <button class="circ" data-reel><i class="arrow play"></i>Watch Showreel</button>
       <button class="pause" id="pause" aria-label="Pause background video"></button>
     </div>
   </div>
@@ -443,23 +437,22 @@ const yt=id=>({yt:id,url:'https://www.youtube.com/watch?v='+id});
 const ig=u=>({ig:u.match(/\/(?:reel|reels|tv|p)\/([^/?]+)/)[1],url:u});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-// c: filter (film / ad / digital / corp). feat: shown in the featured row. pos: which part of an image to show. logo: show a client logo when there is no still. fit: artwork with text near the edges, so it never zooms.
+// Listed in display order, grouped by category. c: filter (movie / tv / web / ad / podcast / corp / event). feat: shown in the featured row. pos: which part of an image to show. logo: show a client logo when there is no still. fit: artwork with text near the edges, so it never zooms.
 const WORK=[
- {t:'Subhedar',k:'Feature Film',c:'film',feat:1,img:'covers/subhedar.jpg',url:'https://www.primevideo.com/detail/0N2RY9K340BHXT893671T168DG'},
- {t:'Missing Priya',k:'Web Series',c:'film',feat:1,img:'missing-priya.jpg',pos:'50% 32%',...yt('2sbdoKxpVAM')},
- {t:'Sher Shivraj',k:'Feature Film',c:'film',feat:1,img:'covers/shershivraj.jpg',url:'https://www.primevideo.com/detail/0QDXV2B9LLII07KHX8TX6P8NR1'},
+ {t:'Subhedar',k:'Feature Film',c:'movie',feat:1,img:'covers/subhedar.jpg',url:'https://www.primevideo.com/detail/0N2RY9K340BHXT893671T168DG'},
+ {t:'Sher Shivraj',k:'Feature Film',c:'movie',feat:1,img:'covers/shershivraj.jpg',url:'https://www.primevideo.com/detail/0QDXV2B9LLII07KHX8TX6P8NR1'},
+ {t:'Saapla',k:'Short Film',c:'movie',img:'covers/saapla.jpg',url:'https://www.primevideo.com/-/hi/detail/0IO75H5OUW8UPN4V5208Y2DORJ'},
+ {t:'Dnyaneshwar Mauli',k:'Television Serial',c:'tv',img:'covers/dnyaneshwar.jpg',...yt('nfgz7IXxE1M')},
+ {t:'Ashirwad Tujha Ekvira Aai',k:'Television Serial',c:'tv',img:'covers/ekvira.jpg',...yt('1vdMpbRJBQc')},
+ {t:'Chotya Bayo Chi Mothi Swapna',k:'Television Serial',c:'tv',img:'chotya-bayo.jpg',pos:'50% 55%',...yt('579OBa-5w3Q')},
+ {t:'Chandra Aahe Sakshila',k:'Television Serial',c:'tv',img:'chandra-aahe-sakshila.jpg',pos:'45% 50%',...yt('nTAzzDjalE0')},
+ {t:'Missing Priya',k:'Web Series',c:'web',feat:1,img:'missing-priya.jpg',pos:'50% 32%',...yt('2sbdoKxpVAM')},
  {t:'Gujarat Tourism',k:'Ad Film',c:'ad',img:'covers/gujarat.jpg',...yt('kYbmYXIg3Lg')},
  {t:'Akash Nitin Ashtekar Jewellers',k:'Ad Film',c:'ad',img:'covers/ashtekar.jpg',...ig('https://www.instagram.com/reel/DIjCzoSoJWI/')},
- {t:'Saapla',k:'Short Film',c:'film',img:'covers/saapla.jpg',url:'https://www.primevideo.com/-/hi/detail/0IO75H5OUW8UPN4V5208Y2DORJ'},
- {t:'Sayaji Reality',k:'Digital Content',c:'digital',img:'covers/sayaji.jpg',...ig('https://www.instagram.com/reel/Dgcj27SteJf/')},
- {t:'Dnyaneshwar Mauli',k:'Television Serial',c:'film',img:'covers/dnyaneshwar.jpg',...yt('nfgz7IXxE1M')},
+ {t:'Sayaji Reality',k:'Digital Content',c:'ad',img:'covers/sayaji.jpg',...ig('https://www.instagram.com/reel/Dgcj27SteJf/')},
  {t:'Pitambari',k:'Ad Film',c:'ad',img:'covers/pitambari.jpg',...ig('https://www.instagram.com/reel/Dfbk2BtpBuL/')},
- {t:'Ashirwad Tujha Ekvira Aai',k:'Television Serial',c:'film',img:'covers/ekvira.jpg',...yt('1vdMpbRJBQc')},
  {t:'Amulya by Amruta',k:'Ad Film',c:'ad',img:'covers/amulya.jpg',...ig('https://www.instagram.com/reel/DVlPl-rirXJ/')},
- {t:'Edelweiss',k:'Event Video',c:'corp',img:'covers/edelweiss.jpg',...yt('TUrV5J1FuLg')},
  {t:'Excel Entertainment',k:'Brand Film',c:'ad',img:'covers/excel.jpg',fit:1,...yt('6sUAPadYnw0')},
- {t:'Chotya Bayo Chi Mothi Swapna',k:'Television Serial',c:'film',img:'chotya-bayo.jpg',pos:'50% 55%',...yt('579OBa-5w3Q')},
- {t:'Chandra Aahe Sakshila',k:'Television Serial',c:'film',img:'chandra-aahe-sakshila.jpg',pos:'45% 50%',...yt('nTAzzDjalE0')},
  {t:'FileHs',k:'Ad Film',c:'ad',img:'covers/filehs.jpg',...yt('VLgZSMrmRP8')},
  {t:'WhiteHat Jr.',k:'Ad Film',c:'ad',img:'covers/whitehat.jpg',fit:1,...yt('tvHgC8OG5RE')},
  {t:'Lava Mobiles',k:'Ad Film',c:'ad',img:'covers/lava.jpg',fit:1,...yt('UF2hytp2Fj8')},
@@ -467,20 +460,21 @@ const WORK=[
  {t:'PNG Brothers',k:'Ad Film',c:'ad',img:'covers/png.jpg',...ig('https://www.instagram.com/reel/DQFlTKmjP_6/')},
  {t:'ZEE5',k:'Ad Film',c:'ad',img:'covers/zee5.jpg',...ig('https://www.instagram.com/tv/CSUAa1sIjtO/')},
  {t:'Sivananda Thailand',k:'Brand Film',c:'ad',img:'covers/sivananda.jpg',fit:1,...ig('https://www.instagram.com/reel/DOTXGtkkjwZ/')},
- {t:'Turtlemint Insurance',k:'Digital Content',c:'digital',img:'covers/turtlemint.jpg',fit:1,...ig('https://www.instagram.com/reels/DL1tmo4h9_R/')},
- {t:'Lodha Group',k:'Digital Content',c:'digital',logo:'lodha.svg',...ig('https://www.instagram.com/reel/CkNXsmmptIE/')},
- {t:'Veena World',k:'Podcast',c:'digital',img:'covers/veena.jpg',fit:1,...yt('YqRdAhkkUNE')},
- {t:'Anuroop Vivah Sanstha',k:'Podcast',c:'digital',img:'covers/anuroop.jpg',fit:1,...yt('4nmvPW7zIRM')},
+ {t:'Turtlemint Insurance',k:'Digital Content',c:'ad',img:'covers/turtlemint.jpg',fit:1,...ig('https://www.instagram.com/reels/DL1tmo4h9_R/')},
+ {t:'Lodha Group',k:'Digital Content',c:'ad',logo:'lodha.svg',...ig('https://www.instagram.com/reel/CkNXsmmptIE/')},
+ {t:'Veena World',k:'Podcast',c:'podcast',img:'covers/veena.jpg',fit:1,...yt('YqRdAhkkUNE')},
+ {t:'Anuroop Vivah Sanstha',k:'Podcast',c:'podcast',img:'covers/anuroop.jpg',fit:1,...yt('4nmvPW7zIRM')},
  {t:'Workplace Video',k:'Corporate Video',c:'corp',img:'covers/workplace.jpg',...yt('Opx-8ad9mz4')},
  {t:'CSR',k:'Corporate Video',c:'corp',img:'covers/csr.jpg',...yt('pMKTokIXewg')},
  {t:'DEI',k:'Corporate Video',c:'corp',img:'covers/dei.jpg',...yt('C_hxmgGUFVo')},
- {t:'Event Promotion',k:'Corporate Video',c:'corp',img:'covers/event-promotion.jpg',...yt('02TBX4NMdF4')},
  {t:'Research',k:'Corporate Video',c:'corp',img:'covers/research.jpg',fit:1,...yt('GgsQjFfCihw')},
  {t:'MD / CEO Video',k:'Corporate Video',c:'corp',img:'covers/ceo.jpg',url:'https://www.linkedin.com/posts/morningstar-india-leaders-aditya-agarwal-ugcPost-7076771461985693696-yk-7/'},
  {t:'Employee Videos',k:'Corporate Video',c:'corp',img:'covers/employee.jpg',url:'https://www.linkedin.com/posts/neetupillai135mov-ugcPost-7071375003040026624-52w9/'},
- {t:'Event Film',k:'Event Video',c:'corp',img:'covers/event-film.jpg',fit:1,...yt('zHQzbnGlVGY')}
+ {t:'Edelweiss',k:'Event Video',c:'event',img:'covers/edelweiss.jpg',...yt('TUrV5J1FuLg')},
+ {t:'Event Promotion',k:'Event Video',c:'event',img:'covers/event-promotion.jpg',...yt('02TBX4NMdF4')},
+ {t:'Event Film',k:'Event Video',c:'event',img:'covers/event-film.jpg',fit:1,...yt('zHQzbnGlVGY')}
 ];
-const FILTERS=[['all','All Work'],['film','Films & OTT'],['ad','Advertising'],['digital','Digital Content'],['corp','Corporate & Events']];
+const FILTERS=[['all','All Work'],['movie','Movies'],['tv','TV Serials'],['web','Web Series'],['ad','Brands & Ad Films'],['podcast','Podcasts'],['corp','Corporate / CSR / Employee Videos'],['event','Event Videos']];
 
 function card(w,feat){
   const th=w.img?`<img${w.fit?' class="fit"':''} src="${IMG+w.img}" alt="" loading="lazy"${feat?'':` style="object-position:${w.pos||'50% 50%'}"`}>`
@@ -520,7 +514,7 @@ const PEOPLE=[
  {n:'Anand Kekan',r:'Founder Partner',img:'anand-kekan.jpg',b:'A visionary producer and co-founder of Mulakshar Productions, passionate about bringing untold stories to life across cinema, television, theatre and digital platforms.'},
  {n:'Nikita More',r:'Founder Partner',img:'nikita-more.jpg',b:'A marketing strategist turned producer with 19+ years of experience across media and financial services. She bridges creative vision with business strategy, brand positioning and meaningful audience engagement.'},
  {n:'Chinmay Mandlekar',r:'Creative Producer',img:'chinmay-mandlekar.jpg',b:'An accomplished actor, writer and co-founder of Mulakshar Productions, bringing artistic depth, creative excellence and a distinctive storytelling sensibility.'},
- {n:'Anagha Kakade',r:'Founder & Creative Director, EverTale Studios',b:'A writer, director, actor and creative entrepreneur whose work spans theatre, cinema, digital storytelling and branded content. Passionate about the intersection of creativity, culture and entrepreneurship.'}
+ {n:'Anagha Kakade',r:'Founder & Creative Director, EverTale Studios',img:'anagha-kakade.jpg',b:'A writer, director, actor and creative entrepreneur whose work spans theatre, cinema, digital storytelling and branded content. Passionate about the intersection of creativity, culture and entrepreneurship.'}
 ];
 const face=p=>p.img?`<img src="${IMG+p.img}" alt="Portrait of ${esc(p.n)}">`:`<span aria-hidden="true">${p.n.split(' ').map(x=>x[0]).join('')}</span>`;
 $('peopleGrid').innerHTML=PEOPLE.map((p,i)=>`<button class="person" data-i="${i}" aria-haspopup="dialog"><span class="ph" data-tilt>${face(p)}</span><b>${esc(p.n)}</b><span class="role">${esc(p.r)}</span><u>View profile</u></button>`).join('');
@@ -546,7 +540,6 @@ function play(html,title,url,vert){
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-play]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
   const y=a.dataset.play==='yt',src=y?`https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0`:`https://www.instagram.com/p/${a.dataset.id}/embed/`;
   play(`<iframe src="${src}" title="${esc(a.dataset.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`,a.dataset.title,a.href,!y)});
-document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>play('<video src="assets/video/showreel.mp4" controls autoplay playsinline></video>','Showreel'));
 
 // Hero showreel: autoplays unless the visitor prefers reduced motion, with a pause control
 const pb=$('pause'),icon=()=>{const p=hv.paused;pb.setAttribute('aria-label',(p?'Play':'Pause')+' background video');
